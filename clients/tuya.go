@@ -23,8 +23,8 @@ func (*TuyaClient) PostDevice(id string, isOn bool) error {
 	client := tuyasdk.NewTuyaAPIClient(
 		tuyasdk.NewTuyaAPIClientOptions{
 			Host:     "https://openapi.tuyaeu.com",
-			ClientID: "53jq8rhe8x8mgkvhfc3s",
-			Secret:   "ac2b32f8563e448aab0281b7df4ab92f",
+			ClientID: "fwjntve35gupgksp7jaf",
+			Secret:   "b7fab7fae9a24dddb465d09af7cac1a9",
 		},
 	)
 

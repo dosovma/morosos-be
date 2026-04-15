@@ -2,6 +2,7 @@ package domain
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/google/uuid"
@@ -37,6 +38,9 @@ func (a *Agreement) CreateAgreement(ctx context.Context, apartmentID string, agr
 	if err != nil {
 		return "", fmt.Errorf("%w", err)
 	}
+	if apartment == nil {
+		return "", errors.New("not found")
+	}
 
 	agreement.ID = uuid.New().String()
 	agreement.Status = entity.Draft
@@ -71,6 +75,9 @@ func (a *Agreement) SignAgreement(ctx context.Context, id string) error {
 	agreement, err := a.agreementStore.AgreementGetByID(ctx, id)
 	if err != nil {
 		return fmt.Errorf("%w", err)
+	}
+	if agreement == nil {
+		return errors.New("not found")
 	}
 
 	agreement.Status = entity.Signed
